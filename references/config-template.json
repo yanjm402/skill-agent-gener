@@ -1,0 +1,42 @@
+{
+  "_comment": "Agent Configuration Template",
+  "_usage": "Copy this template and fill in the values for your new agent",
+  
+  "agents": {
+    "list": [
+      {
+        "id": "<agent-role-name>",
+        "workspace": "/Users/your-username/.openclaw/workspace_<agent-role-name>",
+        "models": {
+          "modelstudio/qwen3.5-plus": {
+            "alias": "Qwen"
+          }
+        },
+        "model": {
+          "primary": "modelstudio/qwen3.5-plus"
+        },
+        "channels": {
+          "feishu": {
+            "enabled": true,
+            "appId": "cli_xxxxxxxxxxxxxxxx",
+            "appSecret": "your-app-secret-here",
+            "connectionMode": "websocket",
+            "domain": "feishu",
+            "groupPolicy": "open"
+          }
+        },
+        "tools": {
+          "profile": "coding"
+        }
+      }
+    ]
+  },
+
+  "_notes": {
+    "id": "Must match the role name used during creation (lowercase, hyphens)",
+    "workspace": "Absolute path to the agent's workspace directory",
+    "models": "Inherited from defaults or customized per-agent",
+    "channels": "Each agent should have its own Feishu app credentials",
+    "tools": "Tool profile: 'coding', 'general', 'research', etc."
+  }
+}

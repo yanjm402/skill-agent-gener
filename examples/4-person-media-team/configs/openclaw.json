@@ -1,0 +1,95 @@
+{
+  "_comment": "4 人自媒体团队配置模板 - 替换所有 xxxxx 占位符后再用",
+  "agents": {
+    "defaults": {
+      "model": "modelstudio/qwen3.5-plus",
+      "contextTokens": 200000
+    },
+    "list": [
+      {"id": "main", "name": "Main Assistant"},
+      {"id": "manager", "name": "Project Manager"},
+      {"id": "researcher", "name": "Research Specialist"},
+      {"id": "editor", "name": "Content Editor"}
+    ]
+  },
+  "bindings": [
+    {
+      "agentId": "manager",
+      "match": {
+        "channel": "feishu",
+        "accountId": "manager-feishu-account",
+        "peer": {"kind": "group", "id": "oc_xxxxx_main"}
+      }
+    },
+    {
+      "agentId": "manager",
+      "match": {
+        "channel": "feishu",
+        "accountId": "manager-feishu-account",
+        "peer": {"kind": "group", "id": "oc_xxxxx_team"}
+      }
+    },
+    {
+      "agentId": "researcher",
+      "match": {
+        "channel": "feishu",
+        "accountId": "researcher-feishu-account",
+        "peer": {"kind": "group", "id": "oc_xxxxx_team"}
+      }
+    },
+    {
+      "agentId": "editor",
+      "match": {
+        "channel": "feishu",
+        "accountId": "editor-feishu-account",
+        "peer": {"kind": "group", "id": "oc_xxxxx_team"}
+      }
+    }
+  ],
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "accounts": {
+        "main-feishu-account": {
+          "appId": "cli_xxxxx_main",
+          "appSecret": "REPLACE_WITH_REAL_SECRET",
+          "connectionMode": "websocket",
+          "groupPolicy": "open",
+          "enabled": true
+        },
+        "manager-feishu-account": {
+          "appId": "cli_xxxxx_manager",
+          "appSecret": "REPLACE_WITH_REAL_SECRET",
+          "connectionMode": "websocket",
+          "groupPolicy": "open",
+          "enabled": true
+        },
+        "researcher-feishu-account": {
+          "appId": "cli_xxxxx_researcher",
+          "appSecret": "REPLACE_WITH_REAL_SECRET",
+          "connectionMode": "websocket",
+          "groupPolicy": "open",
+          "enabled": true
+        },
+        "editor-feishu-account": {
+          "appId": "cli_xxxxx_editor",
+          "appSecret": "REPLACE_WITH_REAL_SECRET",
+          "connectionMode": "websocket",
+          "groupPolicy": "open",
+          "enabled": true
+        }
+      },
+      "groups": {
+        "oc_xxxxx_main": {"requireMention": false},
+        "oc_xxxxx_team": {"requireMention": true}
+      }
+    }
+  },
+  "tools": {
+    "agentToAgent": {
+      "enabled": true,
+      "allow": ["main", "manager", "researcher", "editor"]
+    },
+    "sessions": {"visibility": "all"}
+  }
+}

@@ -1,0 +1,55 @@
+# Git 忽略文件 - 防止误提交个人配置/凭证
+# 用于 agent-gener 技能发布到 GitHub 时
+
+# 真实配置文件
+*.local.json
+*.local.yaml
+*.local.yml
+config.local.*
+openclaw.local.json
+
+# 凭据文件
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+credentials/
+auth-profiles.json
+
+# 个人工作区引用
+/Users/
+/home/
+~/workspace_*
+
+# 备份文件
+*.bak
+*.bak.*
+*~
+*.swp
+.DS_Store
+._*
+Thumbs.db
+
+# 编辑器配置
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+*.log
+
+# 测试/调试输出
+*.out
+*.output
+test-results/
+coverage/
+
+# 但保留必要的示例/模板
+!examples/*/configs/*.example.json
+!examples/*/configs/openclaw.json  # 模板用占位符，安全

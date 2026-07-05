@@ -1,0 +1,49 @@
+{
+  "_comment": "Team Configuration Example - Content Creation Team",
+  "_version": "1.0",
+  "_description": "Example configuration for a 4-agent content creation team",
+  
+  "teamName": "Content Creation Team",
+  "teamType": "content",
+  "workMechanism": "sequential",
+  
+  "agents": [
+    {
+      "id": "manager",
+      "role": "Project Manager",
+      "roleCN": "项目经理",
+      "responsibilities": ["task_decomposition", "coordination", "reporting"]
+    },
+    {
+      "id": "researcher",
+      "role": "Researcher",
+      "roleCN": "调研员",
+      "responsibilities": ["information_research", "data_analysis", "report_writing"]
+    },
+    {
+      "id": "editor",
+      "role": "Content Editor",
+      "roleCN": "编辑",
+      "responsibilities": ["content_writing", "editing", "publishing"]
+    },
+    {
+      "id": "coder",
+      "role": "Developer",
+      "roleCN": "技术员",
+      "responsibilities": ["technical_development", "automation", "documentation"]
+    }
+  ],
+  
+  "collaborationPatterns": {
+    "taskFlow": "sequential_with_parallel",
+    "informationSharing": "shared_directory",
+    "progressTracking": "kanban_board",
+    "coordination": "manager_centralized"
+  },
+  
+  "customSections": {
+    "board": ["编辑日历", "待审稿件"],
+    "tasks": ["审核中"],
+    "notes": ["research", "drafts", "final", "style-guide"]
+  }
+}

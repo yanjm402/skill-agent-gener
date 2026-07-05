@@ -1,0 +1,104 @@
+{
+  "_comment": "Industry Template: Education - Course Development Team",
+  "_version": "1.0",
+  "_industry": "education",
+  "_description": "Complete team for developing online courses and educational content",
+  
+  "teamName": "课程开发团队",
+  "teamType": "education-course",
+  "industry": "education",
+  "workMechanism": "sequential",
+  
+  "agents": [
+    {
+      "id": "manager",
+      "role": "教学总监",
+      "roleCN": "教学总监",
+      "responsibilities": ["curriculum_planning", "quality_control", "coordination", "reporting"]
+    },
+    {
+      "id": "researcher",
+      "role": "课程调研员",
+      "roleCN": "课程调研员",
+      "responsibilities": ["market_research", "competitor_analysis", "learner_needs_analysis"]
+    },
+    {
+      "id": "instructional_designer",
+      "role": "教学设计师",
+      "roleCN": "教学设计师",
+      "responsibilities": ["instructional_design", "learning_objectives", "assessment_design"]
+    },
+    {
+      "id": "content_writer",
+      "role": "内容撰写员",
+      "roleCN": "内容撰写员",
+      "responsibilities": ["content_creation", "script_writing", "exercise_creation"]
+    },
+    {
+      "id": "multimedia",
+      "role": "多媒体制作",
+      "roleCN": "多媒体制作",
+      "responsibilities": ["video_production", "graphics_design", "interactive_elements"]
+    },
+    {
+      "id": "reviewer",
+      "role": "质量审核员",
+      "roleCN": "质量审核员",
+      "responsibilities": ["quality_review", "accuracy_check", "compliance_review"]
+    }
+  ],
+  
+  "collaborationPatterns": {
+    "taskFlow": "sequential_with_reviews",
+    "informationSharing": "shared_directory",
+    "progressTracking": "kanban_with_milestones",
+    "coordination": "weekly_sync",
+    "qualityGates": ["instructional_design_review", "content_review", "final_qa"]
+  },
+  
+  "customSections": {
+    "board": [
+      "📅 课程日历",
+      "✅ 审核进度",
+      "🚀 发布计划"
+    ],
+    "tasks": [
+      "📝 课程开发中",
+      "🔍 审核中",
+      "✅ 已发布"
+    ],
+    "notes": [
+      "curriculum",
+      "scripts",
+      "multimedia",
+      "assessments",
+      "feedback"
+    ]
+  },
+  
+  "templates": {
+    "curriculum": {
+      "filename": "curriculum-template.md",
+      "sections": ["课程目标", "目标学员", "课程大纲", "学习成果", "评估方式"]
+    },
+    "script": {
+      "filename": "script-template.md",
+      "sections": ["课程标题", "学习目标", "内容大纲", "讲师备注", "互动环节"]
+    },
+    "assessment": {
+      "filename": "assessment-template.md",
+      "sections": ["测验标题", "题型", "题目", "答案", "解析"]
+    }
+  },
+  
+  "workflows": {
+    "course_development": [
+      "1. 市场调研 (researcher)",
+      "2. 课程设计 (instructional_designer)",
+      "3. 内容撰写 (content_writer)",
+      "4. 多媒体制作 (multimedia)",
+      "5. 质量审核 (reviewer)",
+      "6. 发布 (manager)"
+    ]
+  }
+}

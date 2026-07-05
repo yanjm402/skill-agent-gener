@@ -1,0 +1,40 @@
+{
+  "name": "agent-gener",
+  "displayName": "Agent Generator",
+  "version": "3.6.0",
+  "description": "Create new OpenClaw Agent instances with independent workspaces, configurations, and dedicated Feishu app bindings. Build multi-agent teams for automated collaboration. v3.6 is a versioned snapshot of v3.5 (multi-OS installers, validate-config v2, diagnose, redact-secrets, interactive wizard v2, 3 team templates) - no functional changes, v3.5.0 preserved as backup for rollback reference.",
+  "author": "OpenClaw Team",
+  "license": "MIT",
+  "homepage": "https://github.com/openclaw/skill-agent-gener",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openclaw/skill-agent-gener.git"
+  },
+  "keywords": [
+    "openclaw",
+    "skill",
+    "agent",
+    "multi-agent",
+    "feishu",
+    "automation",
+    "collaboration"
+  ],
+  "openclaw": {
+    "minVersion": "1.0.0",
+    "category": "agent-management",
+    "featured": true
+  },
+  "scripts": {
+    "install": "./install.sh",
+    "update": "./update.sh"
+  },
+  "files": [
+    "SKILL.md",
+    "README.md",
+    "scripts/",
+    "references/"
+  ],
+  "dependencies": {
+    "openclaw": ">=1.0.0"
+  }
+}

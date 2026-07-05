@@ -1,0 +1,61 @@
+{
+  "_comment": "Team Configuration Example - Development Team",
+  "_version": "1.0",
+  "_description": "Example configuration for a 6-agent development team",
+  
+  "teamName": "Platform Development Team",
+  "teamType": "development",
+  "workMechanism": "parallel",
+  
+  "agents": [
+    {
+      "id": "manager",
+      "role": "Engineering Manager",
+      "roleCN": "技术经理",
+      "responsibilities": ["sprint_planning", "coordination", "reporting"]
+    },
+    {
+      "id": "architect",
+      "role": "Solution Architect",
+      "roleCN": "架构师",
+      "responsibilities": ["architecture_design", "code_review", "technical_guidance"]
+    },
+    {
+      "id": "backend1",
+      "role": "Backend Developer",
+      "roleCN": "后端开发",
+      "responsibilities": ["api_development", "database_design", "integration"]
+    },
+    {
+      "id": "backend2",
+      "role": "Backend Developer",
+      "roleCN": "后端开发",
+      "responsibilities": ["api_development", "performance_optimization"]
+    },
+    {
+      "id": "frontend",
+      "role": "Frontend Developer",
+      "roleCN": "前端开发",
+      "responsibilities": ["ui_development", "user_experience", "integration"]
+    },
+    {
+      "id": "qa",
+      "role": "QA Engineer",
+      "roleCN": "测试工程师",
+      "responsibilities": ["testing", "quality_assurance", "bug_tracking"]
+    }
+  ],
+  
+  "collaborationPatterns": {
+    "taskFlow": "parallel_with_sync_points",
+    "informationSharing": "shared_directory",
+    "progressTracking": "sprint_board",
+    "coordination": "daily_standup"
+  },
+  
+  "customSections": {
+    "board": ["当前 Sprint", "燃尽图"],
+    "tasks": ["已知问题"],
+    "notes": ["requirements", "architecture", "code", "api", "testing"]
+  }
+}

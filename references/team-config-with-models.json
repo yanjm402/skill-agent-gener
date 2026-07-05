@@ -1,0 +1,53 @@
+{
+  "agents": [
+    {
+      "role": "manager",
+      "feishuAppId": "cli_mgr_xxx",
+      "feishuAppSecret": "mgr_secret",
+      "model": "modelstudio/qwen3.5-plus",
+      "modelReason": "Balanced performance for coordination"
+    },
+    {
+      "role": "researcher",
+      "feishuAppId": "cli_res_xxx",
+      "feishuAppSecret": "res_secret",
+      "model": "modelstudio/qwen3-max-2026-01-23",
+      "modelReason": "Best for analysis and deep thinking"
+    },
+    {
+      "role": "editor",
+      "feishuAppId": "cli_edt_xxx",
+      "feishuAppSecret": "edt_secret",
+      "model": "modelstudio/qwen3-max-2026-01-23",
+      "modelReason": "Best for writing and content creation"
+    },
+    {
+      "role": "coder",
+      "feishuAppId": "cli_cod_xxx",
+      "feishuAppSecret": "cod_secret",
+      "model": "modelstudio/qwen3-coder-next",
+      "modelReason": "Specialized for coding tasks"
+    },
+    {
+      "role": "designer",
+      "feishuAppId": "cli_dsn_xxx",
+      "feishuAppSecret": "dsn_secret",
+      "model": "modelstudio/qwen3.5-plus",
+      "modelReason": "Good multimodal support for design"
+    },
+    {
+      "role": "video-editor",
+      "feishuAppId": "cli_vid_xxx",
+      "feishuAppSecret": "vid_secret",
+      "model": "modelstudio/qwen3.5-plus",
+      "modelReason": "Video understanding capability"
+    }
+  ],
+  "globalSettings": {
+    "sessionVisibility": "all",
+    "agentToAgent": {
+      "enabled": true,
+      "allow": ["main", "manager", "researcher", "editor", "coder", "designer", "video-editor"]
+    }
+  }
+}

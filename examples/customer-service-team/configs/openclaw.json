@@ -1,0 +1,39 @@
+{
+  "_comment": "客服团队配置模板",
+  "agents": {
+    "defaults": {"model": "modelstudio/qwen3.5-plus"},
+    "list": [
+      {"id": "main"},
+      {"id": "support", "model": "modelstudio/qwen3.5-plus"},
+      {"id": "kb", "model": "modelstudio/qwen3-max"},
+      {"id": "escalation", "model": "modelstudio/qwen3-max"}
+    ]
+  },
+  "bindings": [
+    {"agentId": "support", "match": {"channel": "feishu", "accountId": "support-feishu-account", "peer": {"kind": "group", "id": "oc_support_xxxxx"}}},
+    {"agentId": "kb", "match": {"channel": "feishu", "accountId": "kb-feishu-account", "peer": {"kind": "group", "id": "oc_support_xxxxx"}}},
+    {"agentId": "escalation", "match": {"channel": "feishu", "accountId": "escalation-feishu-account", "peer": {"kind": "group", "id": "oc_boss_xxxxx"}}}
+  ],
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "accounts": {
+        "main-feishu-account": {"appId": "cli_xxxxx", "appSecret": "REPLACE", "connectionMode": "websocket", "enabled": true},
+        "support-feishu-account": {"appId": "cli_xxxxx", "appSecret": "REPLACE", "connectionMode": "websocket", "enabled": true},
+        "kb-feishu-account": {"appId": "cli_xxxxx", "appSecret": "REPLACE", "connectionMode": "websocket", "enabled": true},
+        "escalation-feishu-account": {"appId": "cli_xxxxx", "appSecret": "REPLACE", "connectionMode": "websocket", "enabled": true}
+      },
+      "groups": {
+        "oc_support_xxxxx": {"requireMention": false},
+        "oc_boss_xxxxx": {"requireMention": true}
+      }
+    }
+  },
+  "tools": {
+    "agentToAgent": {
+      "enabled": true,
+      "allow": ["main", "support", "kb", "escalation"]
+    },
+    "sessions": {"visibility": "all"}
+  }
+}

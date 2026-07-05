@@ -1,0 +1,46 @@
+{
+  "_comment": "6 人技术团队配置模板",
+  "agents": {
+    "defaults": {"model": "modelstudio/qwen3.5-plus"},
+    "list": [
+      {"id": "main"},
+      {"id": "manager"},
+      {"id": "architect", "model": "modelstudio/qwen3-max"},
+      {"id": "coder", "model": "modelstudio/qwen3-coder-next"},
+      {"id": "tester", "model": "modelstudio/qwen3-coder-next"},
+      {"id": "ops", "model": "modelstudio/qwen3.5-plus"}
+    ]
+  },
+  "bindings": [
+    {"agentId": "manager", "match": {"channel": "feishu", "accountId": "manager-feishu-account", "peer": {"kind": "group", "id": "oc_dev_xxxxx"}}},
+    {"agentId": "architect", "match": {"channel": "feishu", "accountId": "architect-feishu-account", "peer": {"kind": "group", "id": "oc_dev_xxxxx"}}},
+    {"agentId": "coder", "match": {"channel": "feishu", "accountId": "coder-feishu-account", "peer": {"kind": "group", "id": "oc_dev_xxxxx"}}},
+    {"agentId": "tester", "match": {"channel": "feishu", "accountId": "tester-feishu-account", "peer": {"kind": "group", "id": "oc_dev_xxxxx"}}},
+    {"agentId": "ops", "match": {"channel": "feishu", "accountId": "ops-feishu-account", "peer": {"kind": "group", "id": "oc_alert_xxxxx"}}},
+    {"agentId": "ops", "match": {"channel": "feishu", "accountId": "ops-feishu-account", "peer": {"kind": "group", "id": "oc_dev_xxxxx"}}}
+  ],
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "accounts": {
+        "main-feishu-account": {"appId": "cli_xxxxx", "appSecret": "REPLACE", "connectionMode": "websocket", "enabled": true},
+        "manager-feishu-account": {"appId": "cli_xxxxx", "appSecret": "REPLACE", "connectionMode": "websocket", "enabled": true},
+        "architect-feishu-account": {"appId": "cli_xxxxx", "appSecret": "REPLACE", "connectionMode": "websocket", "enabled": true},
+        "coder-feishu-account": {"appId": "cli_xxxxx", "appSecret": "REPLACE", "connectionMode": "websocket", "enabled": true},
+        "tester-feishu-account": {"appId": "cli_xxxxx", "appSecret": "REPLACE", "connectionMode": "websocket", "enabled": true},
+        "ops-feishu-account": {"appId": "cli_xxxxx", "appSecret": "REPLACE", "connectionMode": "websocket", "enabled": true}
+      },
+      "groups": {
+        "oc_dev_xxxxx": {"requireMention": true},
+        "oc_alert_xxxxx": {"requireMention": false}
+      }
+    }
+  },
+  "tools": {
+    "agentToAgent": {
+      "enabled": true,
+      "allow": ["main", "manager", "architect", "coder", "tester", "ops"]
+    },
+    "sessions": {"visibility": "all"}
+  }
+}

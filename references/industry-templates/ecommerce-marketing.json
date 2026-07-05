@@ -1,0 +1,105 @@
+{
+  "_comment": "Industry Template: E-commerce - Marketing & Promotion Team",
+  "_version": "1.0",
+  "_industry": "ecommerce",
+  "_description": "Complete team for e-commerce marketing campaigns and promotions",
+  
+  "teamName": "电商营销团队",
+  "teamType": "ecommerce-marketing",
+  "industry": "ecommerce",
+  "workMechanism": "hybrid",
+  
+  "agents": [
+    {
+      "id": "manager",
+      "role": "营销总监",
+      "roleCN": "营销总监",
+      "responsibilities": ["strategy", "budget_management", "coordination", "reporting"]
+    },
+    {
+      "id": "researcher",
+      "role": "市场调研员",
+      "roleCN": "市场调研员",
+      "responsibilities": ["market_trends", "competitor_analysis", "customer_insights"]
+    },
+    {
+      "id": "content_creator",
+      "role": "内容创作",
+      "roleCN": "内容创作",
+      "responsibilities": ["copywriting", "product_descriptions", "blog_posts", "email_campaigns"]
+    },
+    {
+      "id": "social_media",
+      "role": "社交媒体运营",
+      "roleCN": "社交媒体运营",
+      "responsibilities": ["social_posts", "community_management", "influencer_outreach", "live_streaming"]
+    },
+    {
+      "id": "ads_specialist",
+      "role": "广告投放",
+      "roleCN": "广告投放",
+      "responsibilities": ["ad_campaigns", "ppc_management", "roi_optimization", "ab_testing"]
+    },
+    {
+      "id": "analyst",
+      "role": "数据分析师",
+      "roleCN": "数据分析师",
+      "responsibilities": ["performance_tracking", "reporting", "insights", "attribution"]
+    }
+  ],
+  
+  "collaborationPatterns": {
+    "taskFlow": "parallel_with_campaign_sync",
+    "informationSharing": "shared_directory",
+    "progressTracking": "campaign_dashboard",
+    "coordination": "daily_standup",
+    "qualityGates": ["content_review", "ad_approval", "campaign_postmortem"]
+  },
+  
+  "customSections": {
+    "board": [
+      "📅 营销活动日历",
+      "💰 促销计划",
+      "📊 KPI 看板"
+    ],
+    "tasks": [
+      "💡 活动策划",
+      "▶️ 执行中",
+      "📈 效果分析"
+    ],
+    "notes": [
+      "campaigns",
+      "content",
+      "ads",
+      "analytics",
+      "competitors"
+    ]
+  },
+  
+  "templates": {
+    "campaign_plan": {
+      "filename": "campaign-plan-template.md",
+      "sections": ["活动目标", "目标受众", "活动主题", "活动时间", "预算", "渠道", "KPI"]
+    },
+    "content_calendar": {
+      "filename": "content-calendar-template.md",
+      "sections": ["日期", "平台", "内容类型", "主题", "CTA", "状态"]
+    },
+    "performance_report": {
+      "filename": "performance-report-template.md",
+      "sections": ["活动概述", "关键指标", "渠道表现", "ROI 分析", "优化建议"]
+    }
+  },
+  
+  "workflows": {
+    "campaign_execution": [
+      "1. 市场调研 (researcher)",
+      "2. 活动策划 (manager + content_creator)",
+      "3. 内容制作 (content_creator)",
+      "4. 广告投放 (ads_specialist)",
+      "5. 社交媒体推广 (social_media)",
+      "6. 数据分析 (analyst)",
+      "7. 优化调整 (all)"
+    ]
+  }
+}

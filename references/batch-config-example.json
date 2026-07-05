@@ -1,0 +1,44 @@
+{
+  "_comment": "Batch Agent Creation Configuration",
+  "_version": "3.0",
+  "_description": "Example config for creating multiple agents at once",
+  
+  "agents": [
+    {
+      "role": "customer-service",
+      "feishuAppId": "cli_your_cs_app_id",
+      "feishuAppSecret": "your_cs_app_secret",
+      "allowAgents": ["main", "manager", "researcher"],
+      "denyAgents": [],
+      "_notes": "Customer service bot - can talk to main, manager, and researcher"
+    },
+    {
+      "role": "research-helper",
+      "feishuAppId": "cli_your_research_app_id",
+      "feishuAppSecret": "your_research_app_secret",
+      "allowAgents": ["main", "customer-service", "coder"],
+      "denyAgents": [],
+      "_notes": "Research assistant - supports all agents with information gathering"
+    },
+    {
+      "role": "data-analyst",
+      "feishuAppId": "cli_your_analyst_app_id",
+      "feishuAppSecret": "your_analyst_app_secret",
+      "allowAgents": ["main", "manager"],
+      "denyAgents": ["customer-service"],
+      "_notes": "Data analyst - restricted access, no direct customer interaction"
+    }
+  ],
+  
+  "globalSettings": {
+    "sessionVisibility": "all",
+    "apiKey": "",
+    "_notes": "Leave apiKey empty to copy from main agent"
+  },
+  
+  "_usage": {
+    "dryRun": "./batch-create.sh --config agents-config.json --dry-run",
+    "create": "./batch-create.sh --config agents-config.json",
+    "validate": "./validate-agent.sh --role <role_name>"
+  }
+}
